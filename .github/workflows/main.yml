@@ -3,7 +3,7 @@ on:
   push:
   workflow_dispatch:
 
-# Scratch: the Vulkan smoke test app on an iOS simulator, with MoltenVK's argument buffers off
+# Scratch: the Vulkan smoke test app on an iOS simulator, with MoltenVK's argument buffers off, with 150 minutes for the rebuild
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
@@ -63,7 +63,7 @@ jobs:
           xcrun simctl boot "$device" || true
 
       - name: Rebuild Lime (iOS)
-        timeout-minutes: 90
+        timeout-minutes: 150
         run: |
           lime rebuild ios -clean -release -verbose -nocolor -eval
 
